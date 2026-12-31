@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.wrangler/
+.astro/
+*.sqlite
+*.sqlite-*
+.dev.vars
+.env
+.env.*
+!.env.example
+deploy/server/backups/
+*.glbackup
+.trypora/

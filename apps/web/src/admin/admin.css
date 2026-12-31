@@ -1,0 +1,53 @@
+/* TryPora admin panel: Tailwind CSS with our own colours, type and parts.
+   New markup uses utilities; what many pages share (cards, buttons, tables, fields …) is in styles/parts.css. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './styles/tokens.css';
+@import './styles/base.css' layer(base);
+@import '../styles/logo-mark.css' layer(components);
+@import './styles/parts.css' layer(components);
+@import './styles/shell.css' layer(components);
+@import './styles/console.css' layer(components);
+@import './styles/overview.css' layer(components);
+@import 'tailwindcss/utilities.css' layer(utilities) source('./');
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Utilities know our colours only, by name: bg-card, text-muted, border-line … They follow the light and dark theme. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent; --color-current: currentcolor;
+  --color-frame: var(--frame); --color-frame-hi: var(--frame-hi); --color-frame-ink: var(--frame-ink); --color-frame-mute: var(--frame-mute); --color-frame-line: var(--frame-line);
+  --color-bg: var(--bg); --color-card: var(--card); --color-inset: var(--inset); --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent); --color-primary: var(--solid); --color-primary-ink: var(--solid-ink); --color-gold: var(--gold);
+  --color-ok: var(--ok); --color-ok-bg: var(--ok-bg); --color-warn: var(--warn); --color-warn-bg: var(--warn-bg); --color-bad: var(--bad); --color-bad-bg: var(--bad-bg); --color-info: var(--info); --color-info-bg: var(--info-bg);
+  --color-lamp-ok: var(--lamp-ok); --color-lamp-warn: var(--lamp-warn); --color-lamp-bad: var(--lamp-bad); --color-lamp-off: var(--lamp-off);
+  --font-sans: var(--sans); --font-mono: var(--mono);
+  --text-xs: .8rem; --text-xs--line-height: 1.4; --text-sm: .875rem; --text-sm--line-height: 1.45; --text-base: 1rem; --text-base--line-height: 1.5;
+  --text-lg: 1.12rem; --text-lg--line-height: 1.4; --text-xl: 1.4rem; --text-xl--line-height: 1.25; --text-2xl: 1.85rem; --text-2xl--line-height: 1.15; --text-3xl: 2.35rem; --text-3xl--line-height: 1.1;
+  --radius-*: initial; --radius-sm: .4rem; --radius-md: .65rem; --radius-lg: 1rem; --radius-xl: 1.4rem; --radius-full: 999px;
+}
+
+/* max-lg:as-cards (or max-md:as-cards) on a table: from that width down each row becomes a block, with the names of its columns (data-l) */
+@utility as-cards {
+  &, & tbody { display: block; }
+  & thead { display: none; }
+  & tr { display: grid; grid-template-columns: 1fr auto; gap: .25rem .8rem; padding: .85rem 1.15rem; border-bottom: 1px solid var(--line); }
+  & tr:last-child { border-bottom: 0; }
+  .card:not(.flush) & tr { padding-inline: 0; }
+  & td, & td:is(:first-child, :last-child) { border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+  & td.full { grid-column: 1 / -1; }
+  & td.end { text-align: end; }
+  & td[data-l]::before { content: attr(data-l) ' '; color: var(--muted); }
+  & td.actions { text-align: start; white-space: normal; }
+  & td.actions .b { margin: 0 .35rem 0 0; }
+}
+
+.tp-setup {max-width:1100px;}
+.tp-api-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;}
+.tp-setup h2 {margin:24px 0 14px;font-size:1.15rem}
+.tp-setup .card {margin:0;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.tp-setup .card p{margin:0}
+.tp-setup .card .row:last-child{margin-top:auto}
+.tp-setup .card code{background:var(--inset);padding:10px;border-radius:8px}
+.tp-setup .warn-box {margin-block:16px}
